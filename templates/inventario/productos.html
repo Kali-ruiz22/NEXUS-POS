@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><p class="eyebrow">CONTROL DE EXISTENCIAS</p><h1>Inventario</h1></div><div class="d-flex gap-2"><a class="btn btn-outline-primary" href="{% url 'stock_entrada' %}">Registrar entrada</a><a class="btn btn-primary" href="{% url 'producto_nuevo' %}">Nuevo producto</a></div></div>
+<div class="panel-card">
+<form method="get" class="row g-2 mb-3"><div class="col-md-5"><input class="form-control" name="q" value="{{ request.GET.q }}" placeholder="Buscar por nombre, SKU o código"></div><div class="col-auto"><button class="btn btn-outline-secondary">Buscar</button></div></form>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>SKU</th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Existencias</th><th>Estado</th><th></th></tr></thead><tbody>
+{% for p in productos %}<tr><td>{{ p.sku }}</td><td><strong>{{ p.nombre }}</strong></td><td>{{ p.categoria.nombre }}</td><td>${{ p.precio_venta|floatformat:2 }}</td><td>{{ p.existencias }} {% if p.stock_bajo %}<span class="badge text-bg-warning">Stock bajo</span>{% endif %}</td><td>{% if p.activo %}<span class="badge text-bg-success">Activo</span>{% else %}<span class="badge text-bg-secondary">Inactivo</span>{% endif %}</td><td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{% url 'producto_editar' p.pk %}">Editar</a> <a class="btn btn-sm btn-outline-danger" href="{% url 'producto_eliminar' p.pk %}">Eliminar</a></td></tr>{% empty %}<tr><td colspan="7" class="text-center text-secondary py-4">No hay productos registrados.</td></tr>{% endfor %}
+</tbody></table></div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Acceso | NEXUS POS{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="brand-mark">NEXUS<span>POS</span></div>
+    <p class="text-secondary mb-4">Inicia sesión para administrar tu negocio.</p>
+    {% if form.errors %}<div class="alert alert-danger">Usuario o contraseña incorrectos.</div>{% endif %}
+    <form method="post">{% csrf_token %}
+      <label class="form-label">Usuario</label>{{ form.username }}
+      <label class="form-label mt-3">Contraseña</label>{{ form.password }}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-primary w-100 mt-4">Entrar</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

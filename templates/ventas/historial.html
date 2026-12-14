@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-4"><p class="eyebrow">OPERACIONES</p><h1>Historial de ventas</h1></div>
+<div class="panel-card"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Folio</th><th>Fecha</th><th>Usuario</th><th>Estado</th><th class="text-end">Total</th></tr></thead><tbody>{% for v in ventas %}<tr><td><a href="{% url 'venta_detalle' v.pk %}">#{{ v.pk }}</a></td><td>{{ v.fecha|date:"d/m/Y H:i" }}</td><td>{{ v.usuario.username }}</td><td>{{ v.get_estado_display }}</td><td class="text-end">${{ v.total|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="5">No hay ventas registradas.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-4"><p class="eyebrow">CONTROL DE EFECTIVO</p><h1>Administración de caja</h1></div>
+{% if caja %}
+<div class="panel-card mb-4"><span class="badge text-bg-success">Caja abierta #{{ caja.pk }}</span><div class="row mt-3"><div class="col-md-4"><span class="text-secondary">Fondo inicial</span><h3>${{ caja.efectivo_inicial|floatformat:2 }}</h3></div><div class="col-md-4"><span class="text-secondary">Ventas acumuladas</span><h3>${{ caja.ventas_total|floatformat:2 }}</h3></div><div class="col-md-4"><span class="text-secondary">Efectivo esperado</span><h3>${{ caja.efectivo_inicial|add:caja.ventas_total|floatformat:2 }}</h3></div></div><hr><form method="post" class="row g-2 align-items-end">{% csrf_token %}<input type="hidden" name="action" value="cerrar"><div class="col-md-5"><label class="form-label">Efectivo contado al cierre</label>{{ cierre_form.efectivo_contado }}</div><div class="col-auto"><button class="btn btn-danger">Cerrar caja</button></div></form></div>
+{% else %}
+<div class="panel-card form-card mb-4"><h5>Abrir caja</h5><p class="text-secondary">Registra el fondo inicial antes de comenzar a vender.</p><form method="post" class="row g-2 align-items-end">{% csrf_token %}<input type="hidden" name="action" value="abrir"><div class="col-md-5"><label class="form-label">Efectivo inicial</label>{{ apertura_form.efectivo_inicial }}</div><div class="col-auto"><button class="btn btn-success">Abrir caja</button></div></form></div>
+{% endif %}
+<div class="panel-card"><h5>Cierres recientes</h5><table class="table mt-3"><thead><tr><th>Caja</th><th>Fecha</th><th>Esperado</th><th>Contado</th><th>Diferencia</th></tr></thead><tbody>{% for c in historial %}<tr><td>#{{ c.pk }}</td><td>{{ c.fecha_cierre|date:"d/m/Y H:i" }}</td><td>${{ c.efectivo_esperado|floatformat:2 }}</td><td>${{ c.efectivo_contado|floatformat:2 }}</td><td>${{ c.diferencia|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="5">Todavía no hay cierres.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

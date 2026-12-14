@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Panel | NEXUS POS{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><p class="eyebrow">RESUMEN GENERAL</p><h1>Panel principal</h1><p class="text-secondary">Bienvenido, {{ user.username }}.</p></div><a class="btn btn-primary" href="{% url 'pos' %}">Nueva venta</a></div>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="stat-card"><span>Ventas de hoy</span><strong>${{ today_total|floatformat:2 }}</strong></div></div>
+  <div class="col-md-4"><div class="stat-card"><span>Transacciones</span><strong>{{ today_count }}</strong></div></div>
+  <div class="col-md-4"><div class="stat-card"><span>Productos con stock bajo</span><strong>{{ low_stock }}</strong></div></div>
+</div>
+<div class="panel-card"><div class="d-flex justify-content-between"><h5>Ventas recientes</h5><a href="{% url 'ventas_historial' %}">Ver historial</a></div>
+<table class="table align-middle mt-3"><thead><tr><th>Folio</th><th>Fecha</th><th>Usuario</th><th class="text-end">Total</th></tr></thead><tbody>
+{% for venta in recent_sales %}<tr><td><a href="{% url 'venta_detalle' venta.pk %}">#{{ venta.pk }}</a></td><td>{{ venta.fecha|date:"d/m/Y H:i" }}</td><td>{{ venta.usuario.username }}</td><td class="text-end">${{ venta.total|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="4" class="text-secondary">Todavía no hay ventas registradas.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

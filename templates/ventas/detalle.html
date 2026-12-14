@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-4"><div><p class="eyebrow">COMPROBANTE INTERNO</p><h1>Venta #{{ venta.pk }}</h1><p class="text-secondary">{{ venta.fecha|date:"d/m/Y H:i" }} · {{ venta.usuario.username }}</p></div><button class="btn btn-outline-secondary align-self-start" onclick="window.print()">Imprimir</button></div>
+<div class="panel-card"><table class="table"><thead><tr><th>Producto</th><th>Cantidad</th><th>Precio unitario</th><th class="text-end">Importe</th></tr></thead><tbody>{% for d in venta.detalles.all %}<tr><td>{{ d.nombre_producto }} <span class="text-secondary small">{{ d.sku }}</span></td><td>{{ d.cantidad }}</td><td>${{ d.precio_unitario|floatformat:2 }}</td><td class="text-end">${{ d.importe|floatformat:2 }}</td></tr>{% endfor %}</tbody></table><div class="ms-auto text-end" style="max-width:280px"><p>Subtotal: ${{ venta.subtotal|floatformat:2 }}</p><h3>Total: ${{ venta.total|floatformat:2 }}</h3><p>Recibido: ${{ venta.recibido|floatformat:2 }}</p><p class="fw-bold">Cambio: ${{ venta.cambio|floatformat:2 }}</p></div></div>
+{% endblock %}
